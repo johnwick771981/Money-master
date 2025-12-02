@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survival API - Make Money Fast</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .service-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .service-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .service-card .price {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #764ba2;
+            margin: 10px 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            margin-top: 20px;
+            transition: transform 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-primary {
+            background: #764ba2;
+            font-size: 1.2em;
+            padding: 15px 40px;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .feature {
+            text-align: center;
+            padding: 20px;
+        }
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        .cta-section {
+            text-align: center;
+            margin: 40px 0;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Survival API</h1>
+            <p>Automated Revenue System - No Ads, No Handouts, Just Results</p>
+        </header>
+
+        <div class="card">
+            <h2>💰 Make Money Fast</h2>
+            <p>Our platform provides automated API services that generate revenue on autopilot. Each service is priced per-use, ensuring you get paid for every request.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Setup</h3>
+                    <p>Get started in minutes</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Fully Automated</h3>
+                    <p>Runs 24/7 without intervention</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💳</div>
+                    <h3>Real Payments</h3>
+                    <p>Get paid for every service used</p>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <a href="/register" class="btn btn-primary">Start Earning Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🛠️ Available Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>API Proxy</h3>
+                    <p>Proxy any HTTP request through our infrastructure</p>
+                    <div class="price">$0.10/request</div>
+                </div>
+                <div class="service-card">
+                    <h3>Image Processing</h3>
+                    <p>Resize, transform, and process images</p>
+                    <div class="price">$0.50/request</div>
+                </div>
+                <div class="service-card">
+                    <h3>Data Transformation</h3>
+                    <p>Transform JSON data structures</p>
+                    <div class="price">$0.25/request</div>
+                </div>
+                <div class="service-card">
+                    <h3>Webhook Manager</h3>
+                    <p>Create and manage webhook deliveries</p>
+                    <div class="price">$1.00/delivery</div>
+                </div>
+                <div class="service-card">
+                    <h3>Text Analysis</h3>
+                    <p>Analyze text content and metrics</p>
+                    <div class="price">$0.15/analysis</div>
+                </div>
+                <div class="service-card">
+                    <h3>QR Code Generator</h3>
+                    <p>Generate QR codes on demand</p>
+                    <div class="price">$0.05/code</div>
+                </div>
+                <div class="service-card">
+                    <h3>URL Shortener</h3>
+                    <p>Create short URLs instantly</p>
+                    <div class="price">$0.02/URL</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📖 Quick Start</h2>
+            <ol style="line-height: 2; margin-left: 20px;">
+                <li>Register for an account (get $10 free credit)</li>
+                <li>Get your API key from the dashboard</li>
+                <li>Start making API calls - each request generates revenue</li>
+                <li>Add payment to your account to keep services running</li>
+            </ol>
+            
+            <h3 style="margin-top: 20px;">Example API Call:</h3>
+            <pre style="background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; margin-top: 10px;"><code>curl -X POST https://your-domain.com/api/v1/text/analyze \
+  -H "X-API-Key: your-api-key" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Your text here"}'</code></pre>
+        </div>
+    </div>
+</body>
+</html>
+

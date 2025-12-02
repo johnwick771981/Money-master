@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Survival API</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .stat-card h3 {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .stat-card .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .api-key-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            margin: 10px 0;
+            border: 2px dashed #667eea;
+        }
+        .btn {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 1em;
+        }
+        .btn:hover {
+            background: #764ba2;
+        }
+        .btn-success {
+            background: #28a745;
+        }
+        .btn-danger {
+            background: #dc3545;
+        }
+        input[type="number"] {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            margin: 5px;
+            width: 150px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #667eea;
+        }
+        .pricing-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .pricing-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        .pricing-item strong {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>💰 Dashboard</h1>
+            <p>Manage your API services and earnings</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Current Balance</h3>
+                <div class="value">${{ "%.2f"|format(user.balance) }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Earned</h3>
+                <div class="value">${{ "%.2f"|format(user.total_earned) }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>Account Created</h3>
+                <div class="value" style="font-size: 1.2em;">{{ user.created_at.strftime('%Y-%m-%d') }}</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔑 Your API Key</h2>
+            <p>Use this key to authenticate all API requests:</p>
+            <div class="api-key-box">{{ user.api_key }}</div>
+            <button class="btn" onclick="navigator.clipboard.writeText('{{ user.api_key }}')">Copy API Key</button>
+        </div>
+
+        <div class="card">
+            <h2>💳 Add Funds</h2>
+            <p>Add money to your account to keep services running:</p>
+            <input type="number" id="amount" placeholder="Amount ($)" min="1" step="0.01" value="100">
+            <button class="btn btn-success" onclick="addPayment()">Add Payment</button>
+            <div id="payment-result" style="margin-top: 10px;"></div>
+        </div>
+
+        <div class="card">
+            <h2>📊 Service Pricing</h2>
+            <div class="pricing-table">
+                {% for service, price in pricing.items() %}
+                <div class="pricing-item">
+                    <strong>{{ service.replace('_', ' ').title() }}</strong><br>
+                    ${{ "%.2f"|format(price / 100) }} per request
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📈 Recent Usage</h2>
+            {% if recent_usage %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Amount</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in recent_usage %}
+                    <tr>
+                        <td>{{ log.service }}</td>
+                        <td>${{ "%.2f"|format(log.amount) }}</td>
+                        <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>No usage yet. Start making API calls to see your activity here!</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>📖 API Documentation</h2>
+            <h3>Example: Text Analysis</h3>
+            <pre style="background: #f8f9fa; padding: 15px; border-radius: 5px; overflow-x: auto;"><code>curl -X POST http://localhost:5000/api/v1/text/analyze \
+  -H "X-API-Key: {{ user.api_key }}" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Your text to analyze here"}'</code></pre>
+            
+            <h3 style="margin-top: 20px;">Example: Image Resize</h3>
+            <pre style="background: #f8f9fa; padding: 15px; border-radius: 5px; overflow-x: auto;"><code>curl -X POST http://localhost:5000/api/v1/image/resize \
+  -H "X-API-Key: {{ user.api_key }}" \
+  -H "Content-Type: application/json" \
+  -d '{"image_url": "https://example.com/image.jpg", "width": 800, "height": 600}'</code></pre>
+        </div>
+    </div>
+
+    <script>
+        async function addPayment() {
+            const amount = document.getElementById('amount').value;
+            const resultDiv = document.getElementById('payment-result');
+            
+            if (!amount || amount < 1) {
+                resultDiv.innerHTML = '<span style="color: red;">Minimum payment is $1</span>';
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/payment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ amount: parseFloat(amount) })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    resultDiv.innerHTML = `<span style="color: green;">Payment successful! New balance: $${data.balance.toFixed(2)}</span>`;
+                    setTimeout(() => location.reload(), 1500);
+                } else {
+                    resultDiv.innerHTML = `<span style="color: red;">Error: ${data.error}</span>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<span style="color: red;">Error: ${error.message}</span>`;
+            }
+        }
+    </script>
+</body>
+</html>
+
