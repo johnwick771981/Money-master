@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Marketing automation script to drive traffic and revenue
+Marketing automation tool script to drive traffic and revenue
 Helps reach $10k goal by automating outreach and promotion
 """
 import requests
